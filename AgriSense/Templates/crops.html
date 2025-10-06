@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Crops</h2>
+<a class="btn btn-primary mb-3" href="{{ url_for('add_crop') }}">Add Crop</a>
+<table class="table table-bordered">
+<thead><tr><th>Name</th><th>Growth (months)</th><th>Water</th><th>Soil Moisture</th><th>Actions</th></tr></thead>
+<tbody>
+{% for c in crops %}
+<tr>
+  <td>{{ c.name }}</td>
+  <td>{{ c.min_growth_month }} - {{ c.max_growth_month }}</td>
+  <td>{{ c.water_amount }} {{ c.water_unit }}</td>
+  <td>{{ c.soil_moisture }}</td>
+  <td>
+    <form method="post" action="{{ url_for('delete_crop', crop_id=c.id) }}" style="display:inline;">
+      <button class="btn btn-danger btn-sm" onclick="return confirm('Delete?')">Delete</button>
+    </form>
+  </td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

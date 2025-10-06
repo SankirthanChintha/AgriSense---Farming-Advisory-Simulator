@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Weather Data</h2>
+<a href="{{ url_for('add_weather') }}" class="btn btn-primary mb-3">Add Weather Data</a>
+<table class="table table-bordered">
+  <thead><tr><th>Date</th><th>Temperature</th><th>Rainfall</th><th>Humidity</th></tr></thead>
+  <tbody>
+    {% for w in weather %}
+    <tr>
+      <td>{{ w.date }}</td><td>{{ w.temperature }}</td><td>{{ w.rainfall }}</td><td>{{ w.humidity }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

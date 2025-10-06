@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add Soil</h2>
+<form method="post">
+  <div class="form-group"><label>Location</label><input class="form-control" name="location" required></div>
+  <div class="form-group">
+    <label>Moisture level</label>
+    <select class="form-control" name="moisture">
+      <option value="wet">Wet</option>
+      <option value="normal" selected>Normal</option>
+      <option value="dry">Dry</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <div class="form-group col"><label>Water amount</label><input type="number" step="0.01" class="form-control" name="water_amount"></div>
+    <div class="form-group col">
+      <label>Unit</label>
+      <select name="water_unit" class="form-control">
+        <option value="liters">Liters</option>
+        <option value="tons">Tons</option>
+      </select>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="form-group col"><label>pH</label><input type="number" step="0.01" class="form-control" name="pH"></div>
+    <div class="form-group col"><label>Nitrogen</label><input type="number" step="0.01" class="form-control" name="nitrogen"></div>
+  </div>
+  <div class="form-row">
+    <div class="form-group col"><label>Phosphorus</label><input type="number" step="0.01" class="form-control" name="phosphorus"></div>
+    <div class="form-group col"><label>Potassium</label><input type="number" step="0.01" class="form-control" name="potassium"></div>
+  </div>
+  <button class="btn btn-success">Add Soil</button>
+</form>
+{% endblock %}

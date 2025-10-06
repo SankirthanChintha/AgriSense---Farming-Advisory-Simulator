@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Soil Data</h2>
+<a href="{{ url_for('add_soil') }}" class="btn btn-primary mb-3">Add Soil Entry</a>
+<table class="table table-bordered">
+  <thead><tr><th>Location</th><th>pH</th><th>Nitrogen</th><th>Phosphorus</th><th>Potassium</th></tr></thead>
+  <tbody>
+    {% for soil in soils %}
+    <tr>
+      <td>{{ soil.location }}</td><td>{{ soil.pH }}</td><td>{{ soil.nitrogen }}</td><td>{{ soil.phosphorus }}</td><td>{{ soil.potassium }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
